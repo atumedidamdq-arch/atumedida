@@ -145,7 +145,7 @@ function modal(h){$("box").innerHTML=h;$("modal").hidden=false;const f=$("box").
 const close=()=>$("modal").hidden=true;
 function login(){modal(`<h3>🔐 Acceso admin</h3><input class="in" id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><div class="err" id="er"></div><div class="row2"><button id="x">Cancelar</button><button class="ok" id="ok">Ingresar</button></div>`);
  const go=async()=>{if(await sha($("pw").value.trim())===HASH){adm=true;try{sessionStorage.setItem("adm","1")}catch(e){}close();render();toast("Modo admin activado")}else $("er").textContent="Contraseña incorrecta"};
- $("ok").onclick=go;$("x").onclick=close;$("pw").onkeydown=e=>e.key==="Enter"&&go()}
+ $("ok").onclick=go;$("x").onclick=close;$("pw").onkeydown=e=>{if(e.key==="Enter")go()}}
 function guessCat(nm){
  const ws=norm(nm).split(/[^a-z0-9]+/).filter(w=>w.length>2);if(!ws.length)return -1;
  const KW={especia:"aji ajo pimienta pimenton oregano comino curcuma canela tomillo albahaca perejil provenzal chimichurri moscada azafran mostaza paprika adobo laurel romero clavo jengibre sal curry",fiambre:"jamon queso salame paleta panceta mortadela bondiola cremoso mozzarella crudo",dulce:"chocolate cacao dulce coco gelatina mousse crema vainilla caramelo",snack:"mani almendra nuez castana pasa datil semilla chia sesamo girasol nacho palito",miel:"miel natural propoleo",aceituna:"aceituna salsa bicarbonato vinagre aceite",granel:"lenteja avena harina arroz fecula azucar granola poroto garbanzo maiz"};
